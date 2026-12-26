@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Notcha/Notcha.csproj" />
+  </Folder>
+  <Folder Name="/tests/">
+    <Project Path="tests/Notcha.Tests/Notcha.Tests.csproj" />
+  </Folder>
+</Solution>
