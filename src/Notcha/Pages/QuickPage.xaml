@@ -1,0 +1,7 @@
+<UserControl x:Class="Notcha.Pages.QuickPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Notcha.UI" Focusable="False">
+    <DockPanel>
+        <UniformGrid x:Name="Tiles" Columns="8" DockPanel.Dock="Top" Margin="-4,-4,-4,10"/>
+        <Border x:Name="UrlBox" DockPanel.Dock="Bottom" Visibility="Collapsed"><TextBox x:Name="Url" Style="{StaticResource Input}" ui:Ui.Hint="kun.uz" KeyDown="Url_KeyDown"/></Border>
+        <ScrollViewer><UniformGrid x:Name="Mine" Columns="8" Margin="-4,0" VerticalAlignment="Top"/></ScrollViewer>
+    </DockPanel>
+</UserControl>

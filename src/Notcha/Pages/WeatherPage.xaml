@@ -1,0 +1,12 @@
+<UserControl x:Class="Notcha.Pages.WeatherPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Notcha.UI" Focusable="False">
+    <DockPanel>
+        <DockPanel DockPanel.Dock="Top" Height="92" LastChildFill="False">
+            <ui:Icon x:Name="Icon" Size="66" Foreground="{DynamicResource Warm}"/>
+            <TextBlock x:Name="Temp" FontSize="58" FontWeight="SemiBold" VerticalAlignment="Center" Margin="20,0,18,0"/>
+            <StackPanel VerticalAlignment="Center"><TextBlock x:Name="Desc" FontSize="16" FontWeight="SemiBold"/><TextBlock x:Name="City" Style="{StaticResource DimText}" Margin="0,3,0,0"/></StackPanel>
+            <StackPanel x:Name="Facts" DockPanel.Dock="Right" VerticalAlignment="Center"/>
+        </DockPanel>
+        <UniformGrid x:Name="Hours" Rows="1" DockPanel.Dock="Top" Height="86" Margin="0,8,0,10"/>
+        <UniformGrid x:Name="Days" Rows="1" Margin="-4,0"/>
+    </DockPanel>
+</UserControl>

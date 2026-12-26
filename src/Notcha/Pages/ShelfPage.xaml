@@ -1,0 +1,21 @@
+<UserControl x:Class="Notcha.Pages.ShelfPage" xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" xmlns:ui="clr-namespace:Notcha.UI" Focusable="False">
+    <Grid>
+        <ui:Icon x:Name="Empty" Kind="inbox" Size="56" Foreground="{DynamicResource Surface2}" ToolTip="Faylni shu yerga torting"/>
+        <DockPanel x:Name="Full">
+            <DockPanel DockPanel.Dock="Bottom" Margin="0,10,0,0" LastChildFill="False">
+                <Border Background="{DynamicResource Accent}" CornerRadius="17" Height="34" Padding="16,0" Cursor="SizeAll" MouseMove="All_MouseMove" ToolTip="Hammasini tortib chiqarish"><StackPanel Orientation="Horizontal"><ui:Icon Kind="grip" Size="15" Foreground="{DynamicResource OnAccent}"/><TextBlock x:Name="Count" Foreground="{DynamicResource OnAccent}" FontWeight="SemiBold" Margin="9,0,0,0" VerticalAlignment="Center"/></StackPanel></Border>
+                <Button Style="{StaticResource IconBtn}" DockPanel.Dock="Right" Click="Clear_Click" ToolTip="Tozalash"><ui:Icon Kind="trash-2"/></Button>
+                <Button Style="{StaticResource IconBtn}" DockPanel.Dock="Right" Click="Copy_Click" ToolTip="Nusxalash"><ui:Icon Kind="copy"/></Button>
+            </DockPanel>
+            <ScrollViewer><ItemsControl x:Name="List"><ItemsControl.ItemsPanel><ItemsPanelTemplate><UniformGrid Columns="6" VerticalAlignment="Top" Margin="-4"/></ItemsPanelTemplate></ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate><DataTemplate>
+                    <Grid Height="116" Margin="4" Background="Transparent" ToolTip="{Binding Path}">
+                        <Button Style="{StaticResource Btn}" Height="116" Padding="8" ui:Ui.Radius="16" PreviewMouseMove="File_MouseMove" MouseDoubleClick="File_Open">
+                            <StackPanel><Image Source="{Binding Image}" Width="48" Height="48" RenderOptions.BitmapScalingMode="HighQuality"/><TextBlock Text="{Binding Name}" TextTrimming="CharacterEllipsis" HorizontalAlignment="Center" Margin="0,9,0,2" FontSize="12"/><TextBlock Text="{Binding Info}" Foreground="{DynamicResource Dim}" HorizontalAlignment="Center" FontSize="11"/></StackPanel>
+                        </Button>
+                        <Button Style="{StaticResource RowBtn}" HorizontalAlignment="Right" VerticalAlignment="Top" Margin="4" Click="Remove_Click" ToolTip="Javondan olish"><ui:Icon Kind="x" Size="14"/></Button>
+                        <Button Style="{StaticResource RowBtn}" HorizontalAlignment="Left" VerticalAlignment="Top" Margin="4" Click="Reveal_Click" ToolTip="Jildda ko‘rsatish"><ui:Icon Kind="folder" Size="14"/></Button>
+                    </Grid></DataTemplate></ItemsControl.ItemTemplate></ItemsControl></ScrollViewer>
+        </DockPanel>
+    </Grid>
+</UserControl>
