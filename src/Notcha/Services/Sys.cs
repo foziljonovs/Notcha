@@ -26,6 +26,10 @@ public static class Sys
     {
         if (Type.GetTypeFromProgID("Shell.Application") is { } t) { dynamic s = Activator.CreateInstance(t)!; s.ToggleDesktop(); }
     }
+#if STORE
+    // MSIX ichida HKCU ga yozilgani boshqa dasturlarga ko'rinmaydi, shuning uchun Windows sozlamasi ochiladi
+    public static void ToggleTheme() => Open("ms-settings:colors");
+#else
     public static void ToggleTheme()
     {
         using var k = Registry.CurrentUser.CreateSubKey(Personalize);
@@ -33,12 +37,36 @@ public static class Sys
         k.SetValue("AppsUseLightTheme", v, RegistryValueKind.DWord); k.SetValue("SystemUsesLightTheme", v, RegistryValueKind.DWord);
         Task.Run(Native.BroadcastTheme);
     }
+#endif
     /// <summary>Ekran va kompyuter uxlab qolmasin. UI oqimidan chaqiriladi, chunki holat oqimga bog'langan.</summary>
     public static bool ToggleAwake() { Awake = !Awake; Native.SetThreadExecutionState(Awake ? 0x80000003 : 0x80000000); return Awake; }
 
-    public static void ApplyAutostart()
+#if STORE
+    const string StartupId = "NotchaStartup";
+    static bool On(global::Windows.ApplicationModel.StartupTaskState s) => s is global::Windows.ApplicationModel.StartupTaskState.Enabled or global::Windows.ApplicationModel.StartupTaskState.EnabledByPolicy;
+    public static async Task<bool> GetAutostart()
+    {
+        try { return On((await global::Windows.ApplicationModel.StartupTask.GetAsync(StartupId)).State); }
+        catch (Exception e) { Log.Write(e); return false; }
+    }
+    /// <summary>Amaldagi holatni qaytaradi: foydalanuvchi Task Manager'da o'chirgan bo'lsa, dastur uni o'zi yoqolmaydi.</summary>
+    public static async Task<bool> SetAutostart(bool on)
+    {
+        try
+        {
+            var t = await global::Windows.ApplicationModel.StartupTask.GetAsync(StartupId);
+            if (on) return On(await t.RequestEnableAsync());
+            t.Disable(); return On(t.State);
+        }
+        catch (Exception e) { Log.Write(e); return false; }
+    }
+#else
+    public static Task<bool> GetAutostart() => Task.FromResult(Store.Settings.Autostart);
+    public static Task<bool> SetAutostart(bool on)
     {
         using var k = Registry.CurrentUser.CreateSubKey(RunKey);
-        if (Store.Settings.Autostart) k.SetValue("Notcha", $"\"{Environment.ProcessPath}\""); else k.DeleteValue("Notcha", false);
+        if (on) k.SetValue("Notcha", $"\"{Environment.ProcessPath}\""); else k.DeleteValue("Notcha", false);
+        return Task.FromResult(on);
     }
+#endif
 }

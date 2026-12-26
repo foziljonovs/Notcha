@@ -24,6 +24,18 @@ public partial class SettingsPage : UserControl, IPage
         var p = new StackPanel { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center }; foreach (var (v, n) in o) p.Children.Add(Ui.Chip(n, () => set(v), v == cur)); return p;
     }
     static CheckBox Switch(bool v, Action<bool> set) { var c = new CheckBox { Style = Ui.Style("Switch"), IsChecked = v, VerticalAlignment = VerticalAlignment.Center }; c.Click += (_, _) => { set(c.IsChecked == true); Store.Save(); }; return c; }
+    static CheckBox Autostart()
+    {
+        var c = new CheckBox { Style = Ui.Style("Switch"), IsChecked = S.Autostart, VerticalAlignment = VerticalAlignment.Center };
+        async void Load() => c.IsChecked = await Sys.GetAutostart();
+        c.Click += async (_, _) =>
+        {
+            var want = c.IsChecked == true; var now = await Sys.SetAutostart(want);
+            c.IsChecked = S.Autostart = now; Store.Save();
+            if (now != want) Sys.Open("ms-settings:startupapps");   // Windows'da o'chirib qo'yilgan: faqat o'sha yerda yoqiladi
+        };
+        Load(); return c;
+    }
     static TextBox Box(string v, string hint) { var b = new TextBox { Style = Ui.Style("Input"), Text = v, Width = 240, Height = 36, HorizontalAlignment = HorizontalAlignment.Left }; Ui.SetHint(b, hint); return b; }
     void Apply() { Store.Save(); App.Notch.Place(); Build(); }
 
@@ -42,7 +54,7 @@ public partial class SettingsPage : UserControl, IPage
         if (screens.Count > 1) Row("monitor", "Monitor", Pick(screens.Select((x, i) => (x.Device, $"{i + 1}")), screens.Any(x => x.Device == S.Monitor) ? S.Monitor : screens.First(x => x.Primary).Device, v => { S.Monitor = v; Apply(); }));
         Row("keyboard", "Tezkor tugma", hotkey = Hotkey());
         Row("mouse-pointer-2", "Sichqoncha bilan ochish", Switch(S.Hover, v => S.Hover = v)); Row("clipboard-list", "Bufer tarixi", Switch(S.Clips, v => S.Clips = v)); Row("volume-2", "Ovoz ko‘rsatkichi", Switch(S.Hud, v => S.Hud = v));
-        Row("moon-star", "Namoz eslatmasi", Switch(S.Prayer, v => S.Prayer = v)); Row("power", "Windows bilan yoqish", Switch(S.Autostart, v => { S.Autostart = v; Sys.ApplyAutostart(); }));
+        Row("moon-star", "Namoz eslatmasi", Switch(S.Prayer, v => S.Prayer = v)); Row("power", "Windows bilan yoqish", Autostart());
         Row("refresh-cw", $"Versiya {AccountService.Version}", update); Update();
         var quit = Ui.Chip("Chiqish", ((App)Application.Current).Quit); quit.HorizontalAlignment = HorizontalAlignment.Left; Row("log-out", "Dasturni yopish", quit);
     }
@@ -68,10 +80,14 @@ public partial class SettingsPage : UserControl, IPage
     void Update()
     {
         update.Children.Clear();
+#if STORE
+        update.Children.Add(Note("Microsoft Store orqali yangilanadi"));
+#else
         if (UpdateService.Progress is { } p) { update.Children.Add(Note($"Yuklanmoqda: {p * 100:0}%")); return; }
         if (UpdateService.Found is { } u) { update.Children.Add(Ui.Chip($"{u.Version} ga yangilash", App.Notch.Update, true)); return; }
         update.Children.Add(Ui.Chip("Tekshirish", async () => { checkedText = "Tekshirilmoqda…"; Update(); checkedText = await UpdateService.Check() ? "Eng yangi versiya" : "Internet yo‘q"; Update(); }));
         if (checkedText.Length > 0) update.Children.Add(Note(checkedText));
+#endif
     }
 
     async Task FindCity(string q)

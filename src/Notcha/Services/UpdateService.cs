@@ -6,6 +6,17 @@ namespace Notcha.Services;
 
 public sealed record UpdateInfo(Version Version, string Url, string Sha256, long Size);
 
+#if STORE
+/// <summary>Store nusxasini Microsoft Store yangilaydi, dastur o'zi hech narsa yuklamaydi.</summary>
+public static class UpdateService
+{
+    public static event Action? Changed { add { } remove { } }
+    public static UpdateInfo? Found => null;
+    public static double? Progress => null;
+    public static Task<bool> Check() => Task.FromResult(true);
+    public static Task<bool> Install() => Task.FromResult(false);
+}
+#else
 /// <summary>GitHub Releases'dagi yangi versiyani topadi, foydalanuvchi rozi bo'lsa yuklab o'rnatadi.</summary>
 public static class UpdateService
 {
@@ -71,3 +82,4 @@ public static class UpdateService
         finally { Progress = null; Changed?.Invoke(); }
     }
 }
+#endif

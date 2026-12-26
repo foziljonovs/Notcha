@@ -1,0 +1,24 @@
+name: Store paketi (MSIX)
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  msix:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: 10.0.x
+      - run: ./packaging/build.ps1
+        shell: pwsh
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notcha-Store
+          path: publish/store/*.msix
+          if-no-files-found: error
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Notcha-sinov
+          path: publish/store/layout
+          if-no-files-found: error

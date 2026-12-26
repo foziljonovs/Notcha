@@ -101,7 +101,7 @@ Keyin [`installer/Notcha.iss`](installer/Notcha.iss) Inno Setup'da yig'iladi.
 | `server/Notcha.Api` | Foydalanuvchilar serveri: [o‘rnatish yo‘riqnomasi](server/README.md) |
 | `tests` | Testlar |
 
-**Yangi versiya chiqarish:** `Notcha.csproj` va `Notcha.iss` dagi versiyani oshiring, setup'ni yig'ib, GitHub'da `v1.2.0` ko'rinishidagi teg bilan release oching. Fayl nomida `Setup` bo'lsin. Notcha uni 6 soat ichida topib, foydalanuvchiga taklif qiladi.
+**Yangi versiya chiqarish:** `Notcha.csproj` va `Notcha.iss` dagi versiyani oshiring, setup'ni yig'ib, GitHub'da `v1.2.0` ko'rinishidagi teg bilan release oching. Teg va koddagi versiya bir xil bo'lsin, aks holda dastur yangilashni qayta-qayta taklif qiladi. Fayl nomida `Setup` bo'lsin. Notcha uni 6 soat ichida topib, foydalanuvchiga taklif qiladi.
 
 `NOTCHA_DATA` muhit o'zgaruvchisi boshqa ma'lumot papkasini ko'rsatadi. Debug build'da `--shots <papka>` sahifalarni rasmga oladi.
 
