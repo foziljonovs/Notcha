@@ -2,7 +2,11 @@
   <Folder Name="/src/">
     <Project Path="src/Notcha/Notcha.csproj" />
   </Folder>
+  <Folder Name="/server/">
+    <Project Path="server/Notcha.Api/Notcha.Api.csproj" />
+  </Folder>
   <Folder Name="/tests/">
+    <Project Path="tests/Notcha.Api.Tests/Notcha.Api.Tests.csproj" />
     <Project Path="tests/Notcha.Tests/Notcha.Tests.csproj" />
   </Folder>
 </Solution>

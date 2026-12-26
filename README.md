@@ -74,7 +74,8 @@ Yopiq holatda soat va sana, taymer yoki ijro etilayotgan musiqa ko'rinadi. Eslat
 
 - Vazifa, eslatma va sozlamalar faqat kompyuteringizda: `%APPDATA%\Notcha`.
 - Bufer tarixi dastur yopilganda o'chadi, faqat mahkamlanganlari saqlanadi. Maxfiy deb belgilangan matnlar (masalan, parol menejerlaridan) yozib olinmaydi.
-- Internet faqat ob-havo, shahar qidirish va valyuta kursi uchun ishlatiladi.
+- Internet ob-havo, shahar qidirish, valyuta kursi, yangi versiyani tekshirish va (xohlasangiz) hisobga kirish uchun ishlatiladi.
+- Google bilan kirish ixtiyoriy, kirmasangiz ham hammasi ishlaydi. Kirsangiz, serverda Google hisobingiz identifikatori, ism, email, rasm havolasi, dastur versiyasi va kirgan vaqtingiz saqlanadi. Vazifa, eslatma va bufer yuborilmaydi. Hisobni sozlamalardan butunlay o‘chirish mumkin.
 
 <details>
 <summary><b>Dasturchilar uchun</b></summary>
@@ -97,7 +98,10 @@ Keyin [`installer/Notcha.iss`](installer/Notcha.iss) Inno Setup'da yig'iladi.
 | `src/Notcha/Services` | Musiqa, ovoz, bufer, taymer, ob-havo, kurslar, qidiruv |
 | `src/Notcha/Pages` | Panel sahifalari |
 | `src/Notcha/UI` | Shakl, ikonka, diagramma va uslublar |
-| `tests/Notcha.Tests` | Testlar |
+| `server/Notcha.Api` | Foydalanuvchilar serveri: [o‘rnatish yo‘riqnomasi](server/README.md) |
+| `tests` | Testlar |
+
+**Yangi versiya chiqarish:** `Notcha.csproj` va `Notcha.iss` dagi versiyani oshiring, setup'ni yig'ib, GitHub'da `v1.2.0` ko'rinishidagi teg bilan release oching. Fayl nomida `Setup` bo'lsin. Notcha uni 6 soat ichida topib, foydalanuvchiga taklif qiladi.
 
 `NOTCHA_DATA` muhit o'zgaruvchisi boshqa ma'lumot papkasini ko'rsatadi. Debug build'da `--shots <papka>` sahifalarni rasmga oladi.
 

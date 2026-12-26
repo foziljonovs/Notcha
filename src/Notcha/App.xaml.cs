@@ -41,7 +41,14 @@ public partial class App : Application
         Add("Chiqish", Quit);
         tray = new TaskbarIcon { IconSource = BitmapFrame.Create(new Uri("pack://application:,,,/Assets/notcha.ico")), ToolTipText = "Notcha", ContextMenu = menu, NoLeftClickDelay = true };
         tray.TrayLeftMouseUp += (_, _) => Notch.OpenPanel(true);
+        tray.TrayBalloonTipClicked += (_, _) => { Notch.Go("settings"); Notch.OpenPanel(true); };
         tray.ForceCreate(false);
+    }
+
+    /// <summary>Windows bildirishnomasi: ekran oldida bo'lmagan odam keyin bildirishnomalar markazidan ko'radi. Bosilsa, sozlamalar ochiladi.</summary>
+    public void Notify(string title, string text)
+    {
+        try { tray?.ShowNotification(title, text, sound: false); } catch (InvalidOperationException e) { Log.Write(e); }
     }
 
     public void Quit() { tray?.Dispose(); Store.Flush(); Shutdown(); }

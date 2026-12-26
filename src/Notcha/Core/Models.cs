@@ -18,6 +18,10 @@ public sealed class Settings
     public bool Hud { get; set; } = true;
     public bool Prayer { get; set; }
     public bool Autostart { get; set; }
+    /// <summary>Google bilan kirish bir marta taklif qilingan.</summary>
+    public bool SignInOffered { get; set; }
+    /// <summary>Shu versiya haqida oxirgi marta qachon xabar berilgan.</summary>
+    public DateTime UpdateNoticed { get; set; }
 }
 
 public sealed partial class TodoItem : ObservableObject
@@ -81,8 +85,18 @@ public sealed class WeatherCache
     public List<DayForecast> Days { get; set; } = [];
 }
 
+/// <summary>Kirgan foydalanuvchi. Token Windows hisobiga bog'lab shifrlangan.</summary>
+public sealed class Account
+{
+    public string Token { get; set; } = "";
+    public string Name { get; set; } = "";
+    public string Email { get; set; } = "";
+    public bool News { get; set; }
+}
+
 public sealed class StoreData
 {
+    public Account? Account { get; set; }
     public Settings Settings { get; set; } = new();
     public List<TodoItem> Todos { get; set; } = [];
     public List<Note> Notes { get; set; } = [];
