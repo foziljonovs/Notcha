@@ -485,3 +485,9 @@ $RECYCLE.BIN/
 
 # Vim temporary swap files
 *.swp
+
+# Notcha API: chiqarilgan fayllar, baza va maxfiy sozlamalar
+publish-api/
+server/**/*.db
+server/**/*.db-*
+server/**/appsettings.Production.json

@@ -11,7 +11,7 @@
 #ifndef Compress
   #define Compress "lzma2/max"
 #endif
-#define AppVersion "1.0.0"
+#define AppVersion "1.1.1"
 #define AppExe AppName + ".exe"
 
 [Setup]
@@ -117,6 +117,8 @@ Root: HKCU; Subkey: "Software\Microsoft\Windows\CurrentVersion\Run"; ValueType: 
 
 [Run]
 Filename: "{app}\{#AppExe}"; Description: "{cm:RunNow}"; Flags: nowait postinstall skipifsilent
+; Dastur o'zini yangilaganda (/SILENT) oyna chiqmaydi, shuning uchun qayta ochib qo'yamiz
+Filename: "{app}\{#AppExe}"; Flags: nowait; Check: WizardSilent
 
 [UninstallRun]
 Filename: "{sys}\taskkill.exe"; Parameters: "/f /im ""{#AppExe}"""; Flags: runhidden waituntilterminated; RunOnceId: "StopApp"

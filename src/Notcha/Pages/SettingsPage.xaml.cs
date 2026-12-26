@@ -6,8 +6,11 @@ public partial class SettingsPage : UserControl, IPage
     public bool Recording { get; private set; }
     readonly WrapPanel cities = new();
 
-    public SettingsPage() => InitializeComponent();
-    public void Shown() { cities.Children.Clear(); Build(); }
+    readonly StackPanel account = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center }, update = new() { Orientation = Orientation.Horizontal, VerticalAlignment = VerticalAlignment.Center };
+    bool deleting; string checkedText = "";
+
+    public SettingsPage() { InitializeComponent(); AccountService.Changed += Account; UpdateService.Changed += Update; }
+    public void Shown() { cities.Children.Clear(); checkedText = ""; deleting = false; Build(); }
     public void Hidden() { if (Recording) StopRecording(S.Hotkey); }
 
     void Row(string icon, string name, UIElement control)
@@ -26,7 +29,9 @@ public partial class SettingsPage : UserControl, IPage
 
     void Build()
     {
-        (cities.Parent as Panel)?.Children.Remove(cities); Rows.Children.Clear();
+        foreach (var p in new Panel[] { cities, account, update }) (p.Parent as Panel)?.Children.Remove(p);
+        Rows.Children.Clear();
+        if (AccountService.Enabled) { Row("user", "Hisob", account); Account(); }
         var name = Box(S.Name, "Ismingiz"); name.MaxLength = 30; name.TextChanged += (_, _) => { S.Name = name.Text.Trim(); Store.Save(); }; Row("user", "Ism", name);
         var city = Box(S.City.Name, "Toshkent"); city.KeyDown += async (_, e) => { if (e.Key == Key.Enter && city.Text.Trim().Length > 1) await FindCity(city.Text.Trim()); };
         var cp = new StackPanel { VerticalAlignment = VerticalAlignment.Center }; cp.Children.Add(city); cp.Children.Add(cities); Row("map-pin", "Shahar", cp);
@@ -38,7 +43,35 @@ public partial class SettingsPage : UserControl, IPage
         Row("keyboard", "Tezkor tugma", hotkey = Hotkey());
         Row("mouse-pointer-2", "Sichqoncha bilan ochish", Switch(S.Hover, v => S.Hover = v)); Row("clipboard-list", "Bufer tarixi", Switch(S.Clips, v => S.Clips = v)); Row("volume-2", "Ovoz ko‘rsatkichi", Switch(S.Hud, v => S.Hud = v));
         Row("moon-star", "Namoz eslatmasi", Switch(S.Prayer, v => S.Prayer = v)); Row("power", "Windows bilan yoqish", Switch(S.Autostart, v => { S.Autostart = v; Sys.ApplyAutostart(); }));
+        Row("refresh-cw", $"Versiya {AccountService.Version}", update); Update();
         var quit = Ui.Chip("Chiqish", ((App)Application.Current).Quit); quit.HorizontalAlignment = HorizontalAlignment.Left; Row("log-out", "Dasturni yopish", quit);
+    }
+
+    static TextBlock Note(string t) { var x = Ui.Text(t, 12, "Dim"); x.Margin = new(4, 0, 12, 0); x.MaxWidth = 300; return x; }
+    void Account()
+    {
+        account.Children.Clear(); void Add(UIElement e) => account.Children.Add(e);
+        if (AccountService.Current is not { } a)
+        {
+            Add(AccountService.Busy ? Ui.Chip("Bekor qilish", AccountService.Cancel) : Ui.Chip("Google bilan kirish", App.Notch.SignIn));
+            Add(Note(AccountService.Busy ? "Brauzerda davom eting…" : "Ism, email va dastur versiyasi saqlanadi")); return;
+        }
+        if (deleting)
+        {
+            Add(Note("Hisob serverdan butunlay o‘chirilsinmi?")); Add(Ui.Chip("Yo‘q", () => { deleting = false; Account(); }));
+            Add(Ui.Chip("O‘chirish", async () => { deleting = false; App.Notch.Toast(await AccountService.Delete() ? "check" : "wifi", AccountService.Current == null ? "Hisob o‘chirildi" : "Serverga ulanib bo‘lmadi"); Account(); })); return;
+        }
+        var who = Note(a.Name); who.ToolTip = a.Email; who.MaxWidth = 130; who.Res(TextBlock.ForegroundProperty, "Ink"); Add(who);
+        var news = Ui.Chip("Xabarlar", async () => { if (!await AccountService.News(!a.News)) App.Notch.Toast("wifi", "Serverga ulanib bo‘lmadi"); Account(); }, a.News); news.ToolTip = "Yangiliklarni emailga yuborishga rozilik"; Add(news);
+        Add(Ui.Chip("Chiqish", async () => await AccountService.SignOut())); Add(Ui.Chip("O‘chirish", () => { deleting = true; Account(); }));
+    }
+    void Update()
+    {
+        update.Children.Clear();
+        if (UpdateService.Progress is { } p) { update.Children.Add(Note($"Yuklanmoqda: {p * 100:0}%")); return; }
+        if (UpdateService.Found is { } u) { update.Children.Add(Ui.Chip($"{u.Version} ga yangilash", App.Notch.Update, true)); return; }
+        update.Children.Add(Ui.Chip("Tekshirish", async () => { checkedText = "Tekshirilmoqda…"; Update(); checkedText = await UpdateService.Check() ? "Eng yangi versiya" : "Internet yo‘q"; Update(); }));
+        if (checkedText.Length > 0) update.Children.Add(Note(checkedText));
     }
 
     async Task FindCity(string q)

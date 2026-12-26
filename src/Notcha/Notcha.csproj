@@ -10,7 +10,9 @@
     <AllowUnsafeBlocks>true</AllowUnsafeBlocks>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <ApplicationIcon>Assets\notcha.ico</ApplicationIcon>
-    <Version>1.0.0</Version>
+    <Version>1.1.1</Version>
+    <!-- Foydalanuvchilar serveri: -p:NotchaApi=... bilan almashtiriladi. Bo'sh bo'lsa, Google bilan kirish ko'rinmaydi -->
+    <NotchaApi Condition="'$(NotchaApi)' == ''">https://notcha.shunisi.uz</NotchaApi>
     <Product>Notcha</Product>
     <SatelliteResourceLanguages>en</SatelliteResourceLanguages>
     <TieredPGO>true</TieredPGO>
@@ -21,6 +23,10 @@
     <PackageReference Include="CommunityToolkit.Mvvm" Version="8.4.2" />
     <PackageReference Include="H.NotifyIcon.Wpf" Version="2.4.1" />
     <PackageReference Include="NAudio.Wasapi" Version="3.4.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <AssemblyMetadata Include="Api" Value="$(NotchaApi)" />
   </ItemGroup>
 
   <ItemGroup>

@@ -81,7 +81,40 @@ public partial class NotchWindow : Window
         TimerService.Finished += m => { Chime(); Show(new("timer", m, Seconds: 12, Important: true, Actions: [new("rotate-ccw", "Yana", TimerService.Start), new("check", "Yopish", () => { }, true)])); };
         _ = MediaService.Start(); VolumeService.Start(); VolumeService.Changed += ext => { if (ext && Store.Settings.Hud && !IsOpen) ShowHud(); };
         SearchService.RefreshApps(); _ = WeatherService.Get(); _ = RatesService.Get();
-        tick.Start(); Sync(); Go("home");
+        tick.Start(); Sync(); Go("home"); _ = Online();
+    }
+
+    /// <summary>Tarmoqqa bog'liq, kechiksa ham bo'ladigan ishlar: profil, taklif va yangilanish.</summary>
+    async Task Online()
+    {
+        await Task.Delay(TimeSpan.FromSeconds(8)); _ = AccountService.Seen();
+        if (AccountService.Enabled && AccountService.Current == null && !Store.Settings.SignInOffered)
+        {
+            Store.Settings.SignInOffered = true; Store.Save();
+            Show(new("user", "Google bilan kirasizmi?", "Ixtiyoriy, kirmasangiz ham hammasi ishlaydi", 20, null, true, new AlertAction("x", "Keyinroq", () => { }), new AlertAction("check", "Kirish", SignIn, true)));
+        }
+        while (true)
+        {
+            if (await UpdateService.Check() && UpdateService.Found is { } u && DateTime.Now - Store.Settings.UpdateNoticed > TimeSpan.FromDays(1))
+            {
+                Store.Settings.UpdateNoticed = DateTime.Now; Store.Save();
+                var answered = false;
+                Show(new("arrow-down", $"Notcha {u.Version} chiqdi", "Yangilash bir daqiqa oladi", 30, null, true, new AlertAction("x", "Keyinroq", () => answered = true), new AlertAction("check", "Yangilash", () => { answered = true; Update(); }, true)));
+                await Task.Delay(TimeSpan.FromSeconds(35));
+                if (!answered) ((App)Application.Current).Notify($"Notcha {u.Version} chiqdi", "Yangilash uchun bosing");
+            }
+            await Task.Delay(TimeSpan.FromHours(6));
+        }
+    }
+    public async void SignIn()
+    {
+        var error = await AccountService.SignIn();
+        if (error != null) Show(new("x", error)); else if (AccountService.Current is { } a) Show(new("check", $"Xush kelibsiz, {a.Name}"));
+    }
+    public async void Update()
+    {
+        Show(new("arrow-down", "Yangilanish yuklanmoqda", "Tayyor bo‘lgach, Notcha qayta ochiladi", 5));
+        if (await UpdateService.Install()) ((App)Application.Current).Quit(); else Show(new("x", "Yangilab bo‘lmadi", "Keyinroq qayta urinib ko‘ring"));
     }
 
     IntPtr WndProc(IntPtr h, int msg, IntPtr w, IntPtr l, ref bool handled)
