@@ -1,5 +1,16 @@
 # O'zgarishlar
 
+## 1.3.0 (2026-12-28)
+
+**Yangiliklar**
+
+- **Jonli fonlar:** Samarqand, Qor, Yulduzlar, Sakura, Shafaq, Dengiz va Neon. Sozlamalar → Panel foni
+- **Ovoz sahifasi:** har bir dasturning ovozini alohida sozlash
+- **Sahifalarni moslash:** keraksizini yashirish, joyini surib almashtirish. Sozlamalar → Sahifalar
+- **Claude Code** (dasturchilar uchun): ruxsat so‘rovlariga paneldan javob berish. Boshida o‘chiq, sozlamalardan yoqiladi
+- Notcha endi Windows bilan birga ochiladi. Xohlamasangiz, sozlamalardan o‘chirasiz
+- Google bilan kirmaganlarga kuniga bir marta eslatma chiqadi. Kirish ixtiyoriy
+
 ## 1.2.0 (2026-12-26)
 
 **Yangiliklar**
