@@ -1,5 +1,17 @@
 # O'zgarishlar
 
+## 1.3.1 (2026-12-29)
+
+**Yangi**
+- Uch til: o‘zbekcha, русский, English. Sozlamalarning birinchi qatorida almashadi. Vazifa vaqti ham uchala tilda tushuniladi: "ertaga 15:00", "завтра в 15:00", "tomorrow 3pm"
+- 5 ta yangi jonli fon: Yomg‘ir, Karvon, O‘rmon, Kuz, Bahor
+- Animatsiyalar yumshoqroq, tezligini sozlamalardan tanlash mumkin
+
+**Tuzatildi**
+- Shahar har xil yozilsa ham topiladi va saqlanadi
+- Valyuta kursi kelmasa, sababi ko‘rsatiladi va o‘zi qayta urinadi
+- Ba’zi dastur ikonkalari bo‘sh chiqmaydi
+
 ## 1.3.0 (2026-12-28)
 
 **Yangiliklar**
