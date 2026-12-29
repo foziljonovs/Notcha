@@ -1,5 +1,15 @@
 # O'zgarishlar
 
+## 1.4.0 (2026-12-29)
+
+- **Muhim kunlar:** imtihon, bayram yoki tug'ilgan kunni yozing, necha kun qolganini Notcha sanaydi va oldindan eslatadi
+- **Soat yonida:** yopiq panelda ob-havo, namoz vaqti, dollar kursi, vazifalar yoki batareya ko'rinadi, 3 tagacha tanlaysiz
+- **Panel pastda:** tepada xalaqit bersa, ekranning pastiga o'tkazsa bo'ladi
+- **Qurilma xabarlari:** quloqchin yoki zaryadlagich ulansa va uzilsa, panel aytadi
+- **O'zi yangilanadi:** keyingi versiyalar kompyuter bo'sh turganda o'rnatiladi, sozlamadan o'chirsa bo'ladi
+- **Nimalar yangi** sahifasi panelning o'zida
+- Ruscha va inglizcha yozilgan sanalar to'g'ri tushuniladi
+
 ## 1.3.1 (2026-12-29)
 
 **Yangi**
